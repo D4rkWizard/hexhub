@@ -28,7 +28,9 @@ function createWatcher(games) {
     for (const g of games) {
       const exe = g.exe.find((e) => imgs.has(e.toLowerCase())) || null;
       const was = state[g.id] || { running: false };
-      const running = !!exe;
+      // modules without a game process (e.g. the chess helper) report their state themselves
+      let running = !!exe;
+      if (typeof g.isRunning === 'function') try { running = !!g.isRunning(); } catch {}
       if (running && !was.running) { play[g.id] = play[g.id] || { total: 0, sessions: 0 }; play[g.id].sessions++; }
       if (running) {
         const p = play[g.id] = play[g.id] || { total: 0, sessions: 0 };
@@ -49,6 +51,7 @@ function createWatcher(games) {
 
   // close a game: ask nicely first, force after a few seconds
   async function close(g) {
+    if (typeof g.close === 'function') { const r = await g.close(); await tick(); return r; }
     const exes = g.exe;
     for (const e of exes) execFile('taskkill', ['/IM', e], { windowsHide: true }, () => {});
     for (let i = 0; i < 16; i++) {

@@ -18,6 +18,7 @@ I18N.add('en', {
   'Sounds, 3D-Garage, Replays, Trefferanalyse': 'Sounds, 3D garage, replays, hit analysis',
   'Replays, Hexrender (Replay → Video)': 'Replays, Hexrender (replay → video)',
   'Übersicht': 'Overview', 'Sounds (Hexcall)': 'Sounds (Hexcall)', '3D-Garage': '3D Garage', 'Mods': 'Mods', 'Mod-Ordner': 'Mod folders',
+  'Schach': 'Chess', 'Schach-Helfer': 'Chess helper', 'Schach-Helfer mit Stockfish': 'Chess helper with Stockfish', 'Helfer starten': 'Start helper', 'Helfer beenden': 'Stop helper',
   'Statistik': 'Statistics', 'Replays': 'Replays', 'Trefferanalyse': 'Hit analysis', 'Replay → Video': 'Replay → Video', 'Rendern': 'Render',
   // ideas
   'Was soll der Client noch können? Notier es hier – für dich als Merkliste und als Vorlage für die nächsten Versionen.': 'What else should the client do? Note it here – as your own list and as input for the next versions.',

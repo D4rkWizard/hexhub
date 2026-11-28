@@ -2,7 +2,7 @@
 
 <h1 align="center">Hexhub</h1>
 <p align="center"><b>One client for your games – launch them, see what's running and use all mods and tools by DarkWizard</b><br>
-World of Tanks · osu! · more to come</p>
+World of Tanks · osu! · chess helper · more to come</p>
 
 <p align="center"><a href="../../releases/latest"><b>⬇ Download the latest version</b></a> · <a href="https://d4rkwizard.github.io/hexhub/">Website</a></p>
 
@@ -35,6 +35,10 @@ Hexhub replaces the stand-alone **Hexcall** sound mod: Hexcall is now one tab of
 |---|---|
 | ![World of Tanks](docs/img/hexhub-wot.png) | ![3D garage](docs/img/hexhub-garage.png) |
 | ![osu! replays](docs/img/hexhub-osu-replays.png) | ![Hexrender](docs/img/hexhub-osu-render.png) |
+
+**Chess helper**
+- Controls the DarkWizard chess helper (screen recognition + Stockfish): select the board, calibrate, start the analysis – the best move appears as an arrow over the board and in Hexhub with evaluation and line
+- Engine help in games against humans is forbidden on Lichess, Chess.com etc. – for analysis, training and games against bots only
 
 ## Installation
 

@@ -143,7 +143,7 @@ const Hexhub = (() => {
     if (btn) {
       btn.dataset.gact = g.running ? 'close' : 'launch';
       btn.className = `btn play ${g.running ? 'danger' : 'primary'}`;
-      btn.innerHTML = g.running ? `${icon('stop')}<span>Schließen</span>` : `${icon('play')}<span>Spielen</span>`;
+      btn.innerHTML = g.running ? `${icon('stop')}<span>${esc(g.stopLabel || 'Schließen')}</span>` : `${icon('play')}<span>${esc(g.playLabel || 'Spielen')}</span>`;
       btn.disabled = !g.installed && !g.running;
     }
     $(`[data-gact="folder"][data-gid="${g.id}"]`).disabled = !g.dir;
@@ -167,7 +167,7 @@ const Hexhub = (() => {
         toast(r.note || `${g.name} wird gestartet …`);
       }
       if (act === 'close') {
-        if (!confirm(`${g.name} wirklich schließen? Nicht gespeicherter Fortschritt kann verloren gehen.`)) return;
+        if (!g.stopLabel && !confirm(`${g.name} wirklich schließen? Nicht gespeicherter Fortschritt kann verloren gehen.`)) return;
         btn && (btn.disabled = true);
         const r = await api('/api/core/game/close', { id });
         toast(r.ok ? `${g.name} wurde geschlossen` : `${g.name} ließ sich nicht schließen`, !r.ok);
@@ -183,7 +183,7 @@ const Hexhub = (() => {
     const run = S.games.filter((g) => g.running);
     $('#nowPlaying').innerHTML = run.map((g) => `<div class="now-playing" style="--g:${g.color}"><div class="g-logo">${icon('g-' + g.id)}</div>
       <div class="np-txt"><b>${esc(g.name)} läuft</b><small>seit ${fmtDur(Date.now() - g.since)}${g.player ? ` · ${esc(g.player)}` : ''}</small></div>
-      <button class="btn ghost" data-view="game:${g.id}">Öffnen</button><button class="btn danger" data-gact="close" data-gid="${g.id}">${icon('stop')}Schließen</button></div>`).join('');
+      <button class="btn ghost" data-view="game:${g.id}">Öffnen</button><button class="btn danger" data-gact="close" data-gid="${g.id}">${icon('stop')}${esc(g.stopLabel || 'Schließen')}</button></div>`).join('');
     const players = S.games.map((g) => g.player).filter(Boolean);
     $('#hello').textContent = players.length ? `Willkommen zurück, ${players[0]}.` : 'Willkommen zurück.';
     const focused = $('#gameCards').contains(document.activeElement);
@@ -205,8 +205,8 @@ const Hexhub = (() => {
           </div>
           <div class="qlinks">${g.tabs.slice(1).map((t) => `<button data-view="game:${g.id}" data-tab="${t.id}">${icon(t.icon)}${esc(t.label)}</button>`).join('')}</div>
           <div class="gc-acts">
-            ${g.running ? `<button class="btn danger" style="flex:1" data-gact="close" data-gid="${g.id}">${icon('stop')}Schließen</button>`
-              : `<button class="btn primary" data-gact="launch" data-gid="${g.id}" ${g.installed ? '' : 'disabled'}>${icon('play')}Spielen</button>`}
+            ${g.running ? `<button class="btn danger" style="flex:1" data-gact="close" data-gid="${g.id}">${icon('stop')}${esc(g.stopLabel || 'Schließen')}</button>`
+              : `<button class="btn primary" data-gact="launch" data-gid="${g.id}" ${g.installed ? '' : 'disabled'}>${icon('play')}${esc(g.playLabel || 'Spielen')}</button>`}
             <button class="btn ghost" data-view="game:${g.id}">Öffnen ${icon('right')}</button>
           </div>
         </div></div>`;

@@ -1,5 +1,13 @@
 # Changelog – Hexhub
 
+## v1.1.0 – 2026-11-28 – Chess helper
+- **New page "Chess":** controls the DarkWizard chess helper (screen recognition + Stockfish) right inside Hexhub – select the board, calibrate, start/stop the analysis, "only when it is my move", think time, switch side to move, flip board, re-read
+- Shows the recognised position as a board with the best move as an arrow, an evaluation bar, the main line and the FEN (copy button); the arrow over the real board stays the helper's own transparent window, now in the chess page colour
+- Hexhub gets out of the way (minimises) while you select the board or calibrate, and comes back afterwards
+- Needs the chess helper folder ("Schach Bot" with schachhelfer.py, its Python environment and Stockfish) – chosen in Settings › Chess; calibration and settings are shared with the stand-alone helper
+- Fair play: engine help in games against humans is forbidden on Lichess, Chess.com etc. – use it for analysis, training and games against bots only
+- Game pages can now have their own button labels (e.g. "Start helper") and report their own running state
+
 ## v1.0.0 – 2026-11-26 – Hexhub: one client for all games
 - **New name and new client:** Hexhub replaces Hexcall. One window for all games – home page with every game, Play/Close buttons, live "running" status and play time
 - **World of Tanks page** with tabs: Sounds (Hexcall, unchanged and with your existing recordings), 3D garage (stickers and 3D parts as a mod), Mods (add/switch off/re-install other mods), mod folders, statistics, replays, hit analysis in 3D, replay → video

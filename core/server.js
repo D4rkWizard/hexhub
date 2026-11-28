@@ -74,7 +74,7 @@ const ctx = {
   APP, DATA, settings, send, readBody, serveStatic, openUrl, openPath, pickFolder, LOCAL_ORIGIN,
   dataDir: (id) => { const d = path.join(DATA, id); fs.mkdirSync(d, { recursive: true }); return d; },
 };
-const GAME_IDS = ['wot', 'osu'];
+const GAME_IDS = ['wot', 'osu', 'chess'];
 const games = [];
 const watcher = createWatcher(games); // reads the list on every tick, so modules can use it while loading
 for (const id of GAME_IDS) {
@@ -94,7 +94,7 @@ async function gameInfo(g, deep) {
   let info = {};
   try { info = (await g.info(deep)) || {}; } catch (e) { info = { error: e.message }; }
   return {
-    id: g.id, name: g.name, short: g.short, tagline: g.tagline, color: g.color, tabs: g.tabs, ui: g.ui,
+    id: g.id, name: g.name, short: g.short, tagline: g.tagline, color: g.color, tabs: g.tabs, ui: g.ui, playLabel: g.playLabel, stopLabel: g.stopLabel,
     ...info, ...watcher.get(g.id),
   };
 }

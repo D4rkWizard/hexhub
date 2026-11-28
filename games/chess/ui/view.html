@@ -1,0 +1,37 @@
+    <!-- CHESS HELPER -->
+    <section class="page wide" data-tab="helper">
+      <div class="ch-warn">Auf Lichess, Chess.com usw. ist Engine-Hilfe in Partien gegen Menschen verboten und führt zur Sperrung des Kontos. Nur für Analyse, Training und Partien gegen Bots verwenden.</div>
+      <div class="card ch-setup" id="chSetup" hidden>
+        <div id="chSetupMsg"></div>
+        <div class="row"><button class="btn ghost" id="chPick"><svg><use href="#i-folder"/></svg>Ordner wählen …</button></div>
+      </div>
+      <div class="ch">
+        <div class="card ch-ctrl">
+          <div class="ch-step" id="chStep1"><span class="n">1</span><div><b>Brett auswählen</b><small>Rechteck genau um die 64 Felder ziehen. Hexhub geht dafür kurz aus dem Weg.</small></div><button class="btn sm ghost" id="chSel">Brett auswählen</button></div>
+          <div class="ch-step" id="chStep2"><span class="n">2</span><div><b>Kalibrieren</b><small>Dabei muss die Grundstellung zu sehen sein (neue Partie oder Analysebrett).</small></div><button class="btn sm ghost" id="chCal">Kalibrieren</button></div>
+          <div class="ch-step" id="chStep3"><span class="n">3</span><div><b>Analyse</b><small>Nach jedem Zug erscheint der Pfeil über dem Brett.</small></div><button class="btn sm primary" id="chRun">Analyse starten</button></div>
+          <div class="ch-opts">
+            <label class="ch-chk"><input type="checkbox" id="chOnly"> Nur anzeigen, wenn ich am Zug bin</label>
+            <div class="ch-row"><span class="lbl">Bedenkzeit</span><input type="range" id="chThink" min="0.2" max="5" step="0.1"><span class="val" id="chThinkV">1.0 s</span></div>
+            <div class="ch-btns"><button class="btn sm ghost" data-chcmd="toggle_turn">Zugrecht wechseln</button><button class="btn sm ghost" data-chcmd="flip">Brett drehen</button><button class="btn sm ghost" data-chcmd="reread">Neu einlesen</button></div>
+          </div>
+          <div class="note" style="font-size:12px">Hexhub darf das Brett während der Analyse nicht verdecken. Kalibrierung und Einstellungen teilt sich Hexhub mit dem normalen Schach-Helfer (start.bat).</div>
+        </div>
+        <div class="ch-boardwrap">
+          <div class="ch-bar" id="chBar"><span id="chBarTxt"></span></div>
+          <div class="ch-board empty" id="chBoard"></div>
+        </div>
+        <div class="card ch-info">
+          <div class="ch-lbl">Bester Zug</div>
+          <div class="ch-best muted" id="chBest">–</div>
+          <div class="ch-eval" id="chEval"></div>
+          <div class="ch-lbl" style="margin-top:12px">Linie</div>
+          <div class="ch-line" id="chLine"></div>
+          <div class="ch-meta"><span id="chTurn"></span><span id="chSide"></span></div>
+          <div class="ch-msg" id="chMsg"></div>
+          <div class="ch-err" id="chErr" hidden></div>
+          <div class="ch-lbl" style="margin-top:12px">FEN</div>
+          <div class="row" style="display:flex;gap:6px"><input class="input" id="chFen" readonly><button class="btn sm ghost" id="chCopy" title="FEN kopieren"><svg><use href="#i-copy"/></svg></button></div>
+        </div>
+      </div>
+    </section>
