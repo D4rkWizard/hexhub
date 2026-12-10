@@ -21,4 +21,6 @@ robocopy $Source $Target /E /R:3 /W:1 /XD data /XF portable.txt /NFL /NDL /NJH /
 "$(Get-Date -Format s) robocopy exit $LASTEXITCODE" | Out-File $log -Append -Encoding utf8
 
 # 3) restart
-Start-Process -FilePath 'wscript.exe' -ArgumentList "`"$(Join-Path $Target 'Hexhub.vbs')`"" -WorkingDirectory $Target
+$exe = Join-Path $Target 'Hexhub.exe'
+if (Test-Path $exe) { Start-Process -FilePath $exe -WorkingDirectory $Target }
+else { Start-Process -FilePath 'wscript.exe' -ArgumentList "`"$(Join-Path $Target 'Hexhub.vbs')`"" -WorkingDirectory $Target }

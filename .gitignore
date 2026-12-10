@@ -3,6 +3,7 @@ data/
 portable.txt
 
 # build output
+Hexhub.exe
 dist/
 build/
 node_modules/

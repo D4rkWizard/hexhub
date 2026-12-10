@@ -18,7 +18,7 @@ const STAGE = path.join(DIST, 'Hexhub');
 const ZIP = path.join(DIST, `Hexhub-${version}.zip`);
 
 // Only these go into the package – never personal data, dev notes or local tools
-const INCLUDE = ['core', 'ui', 'games', 'version.json', 'Hexhub.vbs', 'icon.ico'];
+const INCLUDE = ['core', 'ui', 'games', 'version.json', 'Hexhub.exe', 'Hexhub.vbs', 'icon.ico'];
 const DEV_ONLY = new Set(['findvo.js', 'scan_sfx.js', 'unpackxml.js', 'docs.js', 'virtual-display', 'node_modules', '.git']);
 
 function step(t) { console.log(`• ${t}`); }
@@ -30,6 +30,9 @@ if (!repo) console.warn('  ⚠ version.json → "repo" is not set – update che
 step('Hexcall guide + line list');
 execFileSync(process.execPath, [path.join(APP, 'games', 'wot', 'hexcall', 'tools', 'docs.js')], { stdio: 'inherit' });
 if (!fs.existsSync(path.join(APP, 'icon.ico'))) throw new Error('icon.ico missing – run "node tools/make-icon.js" once');
+
+step('Build Hexhub.exe (starter)');
+execFileSync(process.execPath, [path.join(APP, 'tools', 'launcher', 'build.js')], { stdio: 'inherit' });
 
 step('Collect files');
 fs.rmSync(DIST, { recursive: true, force: true });
@@ -85,7 +88,7 @@ try {
   if (m) notes = `## New in v${version}\n${m[1].trim()}\n`;
 } catch {}
 notes += `\n**Download:** ` + (iscc ? `run the installer \`Hexhub-Setup-${version}.exe\` – or ` : '') +
-  `unzip \`Hexhub-${version}.zip\` and start \`Hexhub.vbs\`.` +
+  `unzip \`Hexhub-${version}.zip\` and start \`Hexhub.exe\`.` +
   `\nExisting installations update themselves on the next start via the notice in the client.\n`;
 fs.writeFileSync(path.join(DIST, 'RELEASE_NOTES.md'), notes);
 fs.rmSync(STAGE, { recursive: true, force: true });

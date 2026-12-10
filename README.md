@@ -46,7 +46,7 @@ Hexhub replaces the stand-alone **Hexcall** sound mod: Hexcall is now one tab of
 ## Installation
 
 1. Download the **installer** (`Hexhub-Setup-x.y.z.exe`) or the **ZIP** from [Releases](../../releases/latest).
-2. Run the installer, or unzip the ZIP and start `Hexhub.vbs`.
+2. Run the installer, or unzip the ZIP and start `Hexhub.exe`.
 3. Windows may show "Windows protected your PC" because the program is not signed. Click **More info → Run anyway**.
 
 Requirements: Windows 10/11, Microsoft Edge (pre-installed). Node.js is included in the download.
@@ -69,7 +69,7 @@ Games are found automatically (WoT: Wargaming client EU/NA/ASIA; osu!: osu! stab
 ## For developers
 
 ```
-node core\server.js        # backend on http://127.0.0.1:47810/ (Hexhub.vbs opens it in an Edge app window)
+node core\server.js        # backend on http://127.0.0.1:47810/ (Hexhub.exe opens it in an Edge app window; build it once with `node tools/launcher/build.js`)
 node tools\release.js      # builds dist\ (ZIP with Node, SHA256SUMS, installer if Inno Setup is installed)
 ```
 

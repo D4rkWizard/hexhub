@@ -34,11 +34,11 @@ Name: "desktopicon"; Description: "Desktop shortcut"; GroupDescription: "Additio
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{group}\Hexhub"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\Hexhub.vbs"""; IconFilename: "{app}\icon.ico"
+Name: "{group}\Hexhub"; Filename: "{app}\Hexhub.exe"; WorkingDir: "{app}"
 Name: "{group}\Uninstall Hexhub"; Filename: "{uninstallexe}"
-Name: "{userdesktop}\Hexhub"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\Hexhub.vbs"""; IconFilename: "{app}\icon.ico"; Tasks: desktopicon
+Name: "{userdesktop}\Hexhub"; Filename: "{app}\Hexhub.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{sys}\wscript.exe"; Parameters: """{app}\Hexhub.vbs"""; Description: "Start Hexhub now"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\Hexhub.exe"; Description: "Start Hexhub now"; Flags: postinstall nowait skipifsilent
 
 ; User data in %APPDATA%\Hexhub and %APPDATA%\Hexcall is intentionally kept on uninstall.

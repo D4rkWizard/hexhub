@@ -1,5 +1,9 @@
 # Changelog – Hexhub
 
+## v1.2.1 – 2026-12-10 – Hexhub.exe
+- **Hexhub.exe:** Hexhub now starts from a small program with the Hexhub icon instead of the Hexhub.vbs script – the installer's Start menu and desktop shortcuts, "Start Hexhub now" and the restart after an update use it
+- Hexhub.vbs stays in the package so older shortcuts keep working
+
 ## v1.2.0 – 2026-12-10 – How They Built the Pyramids
 - **New game page "How They Built the Pyramids"** with a training trainer: one click installs the mod loader BepInEx 5 (downloaded from GitHub, checksum verified) and the Hexhub trainer plugin into the game folder; "Remove" takes both out again
 - **Treadmill: always top speed** – taps fast enough that you never fall behind the belt: no slipping, no getting flung off, the belt runs up to its maximum
