@@ -23,4 +23,10 @@ I18N.add('en', {
   'Schritt 2: Grundstellung aufbauen (neue Partie / Analysebrett) und kalibrieren.': 'Step 2: set up the starting position (new game / analysis board) and calibrate.',
   'Ordner wählen …': 'Choose folder …', 'Öffnen': 'Open', 'gefunden': 'found', 'nicht gefunden': 'not found', 'Python-Umgebung fehlt': 'Python environment missing',
   'läuft': 'running', 'bereit': 'ready', 'aus': 'off',
-});
+  'Das hat der Helfer beim Kalibrieren gesehen': 'This is what the helper saw when calibrating',
+  'Keine Grundstellung erkannt (Figuren/leere Felder nicht unterscheidbar). Ist der Ausschnitt genau auf das Brett gesetzt?': 'No starting position found (pieces and empty squares cannot be told apart). Is the selection exactly on the board?',
+}, [
+  [/^Das Brett wird von „(.+)“ verdeckt\. Schieb das Fenster zur Seite, sodass das ganze Brett zu sehen ist, und kalibriere nochmal\.$/, 'The board is covered by "$1". Move that window aside so the whole board is visible, and calibrate again.'],
+  [/^Das Brett ist verdeckt von „(.+)“ – Fenster zur Seite schieben\.$/, 'The board is covered by "$1" – move that window aside.'],
+  [/^(.+) Tipp: Brett neu auswählen, während das ganze Brett zu sehen ist\.$/, '$1 Tip: select the board again while the whole board is visible.'],
+]);

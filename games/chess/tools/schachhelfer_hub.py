@@ -15,6 +15,8 @@ Aufruf: pythonw schachhelfer_hub.py --dir "<Schach-Bot-Ordner>" --port 47814 --p
 """
 import argparse
 import ctypes
+import ctypes.wintypes as wt
+import time
 import json
 import os
 import queue
@@ -27,6 +29,7 @@ ap.add_argument("--dir", required=True)
 ap.add_argument("--port", type=int, default=47814)
 ap.add_argument("--parent", type=int, default=0)
 ap.add_argument("--color", default="#b46cff")
+ap.add_argument("--capture", default="")  # hier landet das Bild, wenn das Kalibrieren scheitert
 args = ap.parse_args()
 sys.path.insert(0, args.dir)
 
@@ -40,6 +43,74 @@ sh.ARROW_COLOR = args.color  # Pfeil in der Farbe des Hexhub-Themes
 
 TICK_MS = sh.TICK_MS
 u32 = ctypes.windll.user32 if sys.platform == "win32" else None
+if u32:
+    u32.WindowFromPoint.argtypes = [wt.POINT]
+    u32.WindowFromPoint.restype = wt.HWND
+    u32.GetAncestor.argtypes = [wt.HWND, wt.UINT]
+    u32.GetAncestor.restype = wt.HWND
+    u32.GetForegroundWindow.restype = wt.HWND
+    u32.SetWindowPos.argtypes = [wt.HWND, wt.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wt.UINT]
+    u32.IsWindow.argtypes = [wt.HWND]
+    u32.IsIconic.argtypes = [wt.HWND]
+    u32.ShowWindow.argtypes = [wt.HWND, ctypes.c_int]
+    u32.SetForegroundWindow.argtypes = [wt.HWND]
+    u32.GetWindowTextW.argtypes = [wt.HWND, wt.LPWSTR, ctypes.c_int]
+    u32.GetCursorPos.argtypes = [ctypes.POINTER(wt.POINT)]
+    u32.GetAsyncKeyState.restype = ctypes.c_short
+    u32.GetSystemMetrics.restype = ctypes.c_int
+
+
+def dragging_over(region):
+    """True, solange die (primäre) Maustaste über dem Brett gedrückt ist – dann schwebt evtl. eine Figur."""
+    if not u32 or not region:
+        return False
+    vk = 0x02 if u32.GetSystemMetrics(23) else 0x01  # SM_SWAPBUTTON: Tasten getauscht -> rechte Taste
+    if not (u32.GetAsyncKeyState(vk) & 0x8000):
+        return False
+    p = wt.POINT()
+    if not u32.GetCursorPos(ctypes.byref(p)):
+        return False
+    m = max(region["width"], region["height"]) * 0.1  # etwas Rand: Figuren lassen sich auch über den Rand ziehen
+    return (region["left"] - m <= p.x <= region["left"] + region["width"] + m
+            and region["top"] - m <= p.y <= region["top"] + region["height"] + m)
+
+
+def center_of(region):
+    return region["left"] + region["width"] // 2, region["top"] + region["height"] // 2
+
+
+def window_at(x, y):
+    """Oberstes Programmfenster an einem Bildschirmpunkt (durchklickbare Fenster wie der Pfeil zählen nicht)."""
+    if not u32:
+        return None
+    h = u32.WindowFromPoint(wt.POINT(int(x), int(y)))
+    return u32.GetAncestor(h, 2) if h else None  # GA_ROOT
+
+
+def find_board(img):
+    """Grenzen des Bretts in einem Bild: Pixel in einer der beiden häufigsten Farben (= Feldfarben)
+    bilden das Brett. Liefert (links, oben, rechts, unten) oder None."""
+    a = np.asarray(img.convert("RGB"), dtype=np.int32)
+    q = (a // 16).reshape(-1, 3)
+    keys, counts = np.unique(q[:, 0] * 256 + q[:, 1] * 16 + q[:, 2], return_counts=True)
+    if len(keys) < 2:
+        return None
+    board = np.zeros(a.shape[:2], bool)
+    for k in keys[np.argsort(-counts)[:2]]:
+        col = np.array([(k // 256) * 16 + 8, ((k // 16) % 16) * 16 + 8, (k % 16) * 16 + 8])
+        board |= np.linalg.norm(a - col, axis=-1) < 40
+    rows, cols = np.where(board.mean(1) > 0.3)[0], np.where(board.mean(0) > 0.3)[0]
+    if not len(rows) or not len(cols):
+        return None
+    return int(cols[0]), int(rows[0]), int(cols[-1]) + 1, int(rows[-1]) + 1
+
+
+def window_title(h):
+    if not u32 or not h:
+        return ""
+    buf = ctypes.create_unicode_buffer(300)
+    u32.GetWindowTextW(h, buf, 300)
+    return buf.value.strip()
 
 
 class HubHelper:
@@ -62,6 +133,9 @@ class HubHelper:
         self.last_result = None
         self.busy = None          # "select" / "calibrate" während der Bildschirm gebraucht wird
         self.hub_hwnd = None
+        self.board_hwnd = None    # Fenster, in dem das Brett liegt (z. B. der Browser mit chess.com)
+        self.covered_by = ""
+        self.capture_at = 0
         self.lock = threading.Lock()
         self.state = {}
         self.msg = ""
@@ -106,6 +180,8 @@ class HubHelper:
                 "best": best, "message": self.msg, "error": self.error,
                 "onlyMine": bool(self.cfg.get("only_mine", True)), "think": float(self.cfg.get("think", 1.0)),
                 "overlayHidden": bool(self.overlay.excluded),
+                "boardWindow": window_title(self.board_hwnd), "coveredBy": self.covered_by,
+                "capture": self.capture_at,
             }
 
     def hint(self):
@@ -122,6 +198,58 @@ class HubHelper:
             self.hub_hwnd = u32.GetForegroundWindow()
             if self.hub_hwnd:
                 u32.ShowWindow(self.hub_hwnd, 6)  # SW_MINIMIZE
+
+    def board_covered(self):
+        """Titel des Fensters, das gerade über dem Brett liegt – leer, wenn das Brett frei ist."""
+        r = self.cfg.get("region")
+        if not r or not self.board_hwnd or not u32 or not u32.IsWindow(self.board_hwnd):
+            return ""
+        top = window_at(*center_of(r))
+        if not top or top == self.board_hwnd:
+            return ""
+        return window_title(top) or "einem anderen Fenster"
+
+    def snap_region(self):
+        """Rastet die Auswahl genau auf den Brettrand ein (ein paar Pixel daneben reichen sonst, dass
+        die Figurenerkennung scheitert). Ändert nichts, wenn das Ergebnis nicht plausibel ist."""
+        r = self.cfg.get("region")
+        if not r:
+            return False
+        mon = self.sct.monitors[0]
+        m = int(max(r["width"], r["height"]) * 0.04)
+        left, top = max(mon["left"], r["left"] - m), max(mon["top"], r["top"] - m)
+        right = min(mon["left"] + mon["width"], r["left"] + r["width"] + m)
+        bottom = min(mon["top"] + mon["height"], r["top"] + r["height"] + m)
+        try:
+            shot = self.sct.grab({"left": left, "top": top, "width": right - left, "height": bottom - top})
+            box = find_board(sh.Image.frombytes("RGB", shot.size, shot.rgb))
+        except Exception:  # noqa: BLE001
+            return False
+        if not box:
+            return False
+        x0, y0, x1, y1 = box
+        size = round(((x1 - x0) + (y1 - y0)) / 2)          # das Brett ist quadratisch
+        cx, cy = left + (x0 + x1) / 2, top + (y0 + y1) / 2
+        if not 0.85 <= size / max(r["width"], r["height"]) <= 1.1 or abs((x1 - x0) - (y1 - y0)) > size * 0.06:
+            return False
+        new = {"left": int(round(cx - size / 2)), "top": int(round(cy - size / 2)), "width": size, "height": size}
+        if new == r:
+            return False
+        self.cfg["region"] = new
+        sh.save_config(self.cfg)
+        self.overlay.place(new)
+        return True
+
+    def raise_board(self):
+        """Holt das Brett-Fenster nach vorne, ohne es zu aktivieren (geht auch aus dem Hintergrund)."""
+        h = self.board_hwnd
+        if not u32 or not h or not u32.IsWindow(h):
+            return
+        if u32.IsIconic(h):
+            u32.ShowWindow(h, 4)  # SW_SHOWNOACTIVATE
+        flags = 0x0001 | 0x0002 | 0x0010  # NOSIZE | NOMOVE | NOACTIVATE
+        u32.SetWindowPos(h, wt.HWND(-1), 0, 0, 0, 0, flags)  # kurz ganz nach oben …
+        u32.SetWindowPos(h, wt.HWND(-2), 0, 0, 0, 0, flags)  # … und wieder normal, bleibt aber vorne
 
     def restore_hub(self):
         if u32 and self.hub_hwnd:
@@ -146,7 +274,8 @@ class HubHelper:
             else:
                 self.busy = "calibrate"
                 self.hide_hub()
-                self.root.after(450, self.do_calibrate)
+                self.root.after(350, self.raise_board)
+                self.root.after(750, self.do_calibrate)
         elif cmd == "start":
             self.start()
         elif cmd == "stop":
@@ -171,24 +300,51 @@ class HubHelper:
         self.publish()
 
     def on_region(self, region):
+        if not region:
+            self.busy = None
+            self.overlay.win.deiconify()
+            self.restore_hub()
+            self.hint()
+            self.publish()
+            return
+        # was jetzt in der Brettmitte liegt, ist das Fenster mit dem Brett (Hexhub ist noch minimiert)
+        self.board_hwnd = window_at(*center_of(region))
+        self.cfg["region"] = region
+        sh.save_config(self.cfg)
+        self.overlay.place(region)
+        self.reset(keep_flip=True)
+        self.root.after(250, self.finish_region)   # erst wenn das Auswahlfenster ganz weg ist
+
+    def finish_region(self):
+        snapped = self.snap_region()
         self.busy = None
         self.overlay.win.deiconify()
         self.restore_hub()
-        if region:
-            self.cfg["region"] = region
-            sh.save_config(self.cfg)
-            self.overlay.place(region)
-            self.reset(keep_flip=True)
         self.hint()
+        if snapped:
+            r = self.cfg["region"]
+            self.msg = f"Auswahl genau auf das Brett eingerastet ({r['width']} × {r['height']} Pixel). " + self.msg
         self.publish()
 
     def do_calibrate(self):
+        covered = self.board_covered()
+        if not covered:
+            self.snap_region()
+        img = self.grab()
         try:
-            occ, bright, feat = sh.analyze_board(self.grab())
+            occ, bright, feat = sh.analyze_board(img)
             tpl = sh.calibrate(occ, bright, feat)
         except ValueError as e:
-            self.error = str(e)
+            if covered:
+                self.error = (f"Das Brett wird von „{covered}“ verdeckt. Schieb das Fenster zur Seite, "
+                              "sodass das ganze Brett zu sehen ist, und kalibriere nochmal.")
+            elif not self.board_hwnd:
+                self.error = f"{e} Tipp: Brett neu auswählen, während das ganze Brett zu sehen ist."
+            else:
+                self.error = str(e)
+            self.save_capture(img)
         else:
+            self.capture_at = 0
             self.tpl = tpl
             sh.save_templates(tpl)
             self.reset(keep_flip=True)
@@ -199,6 +355,17 @@ class HubHelper:
         self.busy = None
         self.restore_hub()
         self.publish()
+
+    def save_capture(self, img):
+        if not args.capture:
+            return
+        try:
+            im = img.copy()
+            im.thumbnail((640, 640))
+            im.save(args.capture)
+            self.capture_at = int(time.time() * 1000)
+        except Exception:  # noqa: BLE001
+            pass
 
     def start(self):
         if not self.cfg.get("region") or not self.tpl:
@@ -252,6 +419,17 @@ class HubHelper:
         self.root.after(TICK_MS, self.tick)
 
     def step(self):
+        covered = self.board_covered()
+        if covered != self.covered_by:
+            self.covered_by = covered
+            self.publish()
+        if covered:
+            return
+        if dragging_over(self.cfg.get("region")):
+            # eine gezogene Figur schwebt über den Feldern – erst nach dem Loslassen auswerten
+            self.prev_obs = None
+            self.same_count = 0
+            return
         occ, bright, feat = sh.analyze_board(self.grab())
         obs = sh.observe(occ, bright, self.tpl)
         if self.prev_obs is None or not np.array_equal(obs, self.prev_obs):

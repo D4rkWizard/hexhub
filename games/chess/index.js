@@ -24,6 +24,7 @@ module.exports = {
   create(ctx) {
     const SCRIPT = path.join(ctx.APP, 'games', 'chess', 'tools', 'schachhelfer_hub.py');
     const set = () => ctx.settings.game('chess');
+    const CAPTURE = path.join(ctx.dataDir('chess'), 'last-capture.png'); // what the helper saw when calibrating failed
     let child = null, since = null, lastExit = null, alive = false;
 
     const defaultDir = () => path.join(process.env.USERPROFILE || '', 'Desktop', 'Schach Bot');
@@ -64,7 +65,7 @@ module.exports = {
       if (!c.venv) throw new Error('Die Python-Umgebung fehlt – einmal start.bat im Schach-Bot-Ordner ausführen.');
       try { await call('GET', '/state'); return status(); } catch {}
       lastExit = null;
-      child = spawn(c.py, [SCRIPT, '--dir', c.dir, '--port', String(PORT), '--parent', String(process.pid), '--color', module.exports.color], // arrow over the board in the chess page colour
+      child = spawn(c.py, [SCRIPT, '--dir', c.dir, '--port', String(PORT), '--parent', String(process.pid), '--color', module.exports.color, '--capture', CAPTURE], // arrow over the board in the chess page colour
         { cwd: c.dir, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
       let err = '';
       child.stderr.on('data', (d) => { err = (err + d).slice(-2000); });
@@ -108,12 +109,21 @@ module.exports = {
       'POST /open-folder': async () => ctx.openPath(dir()),
     };
 
+    // binary: the captured board image
+    async function raw(req, res, url) {
+      if (req.method !== 'GET' || url.pathname !== '/capture') return false;
+      if (!fs.existsSync(CAPTURE)) { ctx.send(res, 404, { error: 'not found' }); return true; }
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-store' });
+      res.end(fs.readFileSync(CAPTURE));
+      return true;
+    }
+
     process.on('exit', () => { if (child) try { child.kill(); } catch {} });
     // keep "running" fresh for the watcher (it asks synchronously)
     setInterval(() => { status().catch(() => {}); }, 3000).unref();
 
     return {
-      routes,
+      routes, raw,
       async info() {
         const c = check();
         return { installed: c.found && c.venv, dir: c.found ? c.dir : null, version: c.found ? 'Stockfish' : null };

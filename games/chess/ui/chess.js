@@ -52,6 +52,12 @@
     $('#chMsg').textContent = s.lastExit ? `Helfer beendet: ${s.lastExit}` : !on ? 'Der Helfer ist aus – oben „Helfer starten“.' : h.message || '';
     $('#chErr').textContent = h.error || '';
     $('#chErr').hidden = !h.error;
+    // calibration failed: show what the helper captured
+    const cap = !!(h.error && h.capture);
+    $('#chCap').hidden = !cap;
+    if (cap && $('#chCapImg').dataset.t !== String(h.capture)) { $('#chCapImg').dataset.t = h.capture; $('#chCapImg').src = `${A}/capture?t=${h.capture}`; }
+    // analysis: something lies over the board
+    if (on && h.running && h.coveredBy) $('#chMsg').textContent = `Das Brett ist verdeckt von „${h.coveredBy}“ – Fenster zur Seite schieben.`;
     $('#chFen').value = h.fen || '';
     $('#chTurn').textContent = h.turn ? (h.turn === 'w' ? 'Weiß am Zug' : 'Schwarz am Zug') : '';
     $('#chSide').textContent = h.calibrated ? `Du spielst unten: ${h.flipped ? 'Schwarz' : 'Weiß'}` : '';
