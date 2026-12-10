@@ -2,7 +2,7 @@
 
 <h1 align="center">Hexhub</h1>
 <p align="center"><b>One client for your games – launch them, see what's running and use all mods and tools by DarkWizard</b><br>
-World of Tanks · osu! · chess helper · more to come</p>
+World of Tanks · osu! · chess helper · How They Built the Pyramids · more to come</p>
 
 <p align="center"><a href="../../releases/latest"><b>⬇ Download the latest version</b></a> · <a href="https://d4rkwizard.github.io/hexhub/">Website</a></p>
 
@@ -40,6 +40,9 @@ Hexhub replaces the stand-alone **Hexcall** sound mod: Hexcall is now one tab of
 - Controls the DarkWizard chess helper (screen recognition + Stockfish): select the board, calibrate, start the analysis – the best move appears as an arrow over the board and in Hexhub with evaluation and line
 - Engine help in games against humans is forbidden on Lichess, Chess.com etc. – for analysis, training and games against bots only
 
+**How They Built the Pyramids**
+- Training trainer (BepInEx plugin, installed with one click): the treadmill always runs at top speed, every weight press is Perfect – switch in Hexhub or with F6 / F7 in game
+
 ## Installation
 
 1. Download the **installer** (`Hexhub-Setup-x.y.z.exe`) or the **ZIP** from [Releases](../../releases/latest).
@@ -47,14 +50,14 @@ Hexhub replaces the stand-alone **Hexcall** sound mod: Hexcall is now one tab of
 3. Windows may show "Windows protected your PC" because the program is not signed. Click **More info → Run anyway**.
 
 Requirements: Windows 10/11, Microsoft Edge (pre-installed). Node.js is included in the download.
-Games are found automatically (WoT: Wargaming client EU/NA/ASIA; osu!: osu! stable) – or choose the folder in the settings.
+Games are found automatically (WoT: Wargaming client EU/NA/ASIA; osu!: osu! stable; How They Built the Pyramids: Steam libraries) – or choose the folder in the settings.
 
 **Coming from Hexcall?** Your recorded sounds stay where they are (`%APPDATA%\Hexcall`) and show up in the Sounds tab. You can uninstall the old Hexcall afterwards.
 
 ## Privacy
 
 - Everything runs locally on your PC (`127.0.0.1`). Your data is stored in `%APPDATA%\Hexhub` (Hexcall sounds in `%APPDATA%\Hexcall`).
-- Internet connections: the update check on GitHub, ffmpeg download (WoT videos, only on request), and – only when you render an osu! replay – the replay file is sent to the Hexrender server.
+- Internet connections: the update check on GitHub, ffmpeg download (WoT videos, only on request), BepInEx download from GitHub (Pyramids trainer, only on request), and – only when you render an osu! replay – the replay file is sent to the Hexrender server.
 - Player names are only read locally from the games' own settings files.
 
 ## Notes

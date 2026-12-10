@@ -74,7 +74,7 @@ const ctx = {
   APP, DATA, settings, send, readBody, serveStatic, openUrl, openPath, pickFolder, LOCAL_ORIGIN,
   dataDir: (id) => { const d = path.join(DATA, id); fs.mkdirSync(d, { recursive: true }); return d; },
 };
-const GAME_IDS = ['wot', 'osu', 'chess'];
+const GAME_IDS = ['wot', 'osu', 'chess', 'pyramids'];
 const games = [];
 const watcher = createWatcher(games); // reads the list on every tick, so modules can use it while loading
 for (const id of GAME_IDS) {

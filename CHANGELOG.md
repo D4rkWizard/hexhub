@@ -1,5 +1,12 @@
 # Changelog – Hexhub
 
+## v1.2.0 – 2026-12-10 – How They Built the Pyramids
+- **New game page "How They Built the Pyramids"** with a training trainer: one click installs the mod loader BepInEx 5 (downloaded from GitHub, checksum verified) and the Hexhub trainer plugin into the game folder; "Remove" takes both out again
+- **Treadmill: always top speed** – taps fast enough that you never fall behind the belt: no slipping, no getting flung off, the belt runs up to its maximum
+- **Weights: always a perfect press** – presses exactly when the needle reaches the sweet spot, so every rep is Perfect and the combo never breaks
+- Switch both here or in game with **F6 / F7** (short note on screen); live view of belt speed, combo, reps and perfect presses while you train
+- Game files are not changed; the plugin is updated automatically when you start the game through Hexhub. The game is online co-op – best use it in your own lobbies or solo
+
 ## v1.1.0 – 2026-11-28 – Chess helper
 - **New page "Chess":** controls the DarkWizard chess helper (screen recognition + Stockfish) right inside Hexhub – select the board, calibrate, start/stop the analysis, "only when it is my move", think time, switch side to move, flip board, re-read
 - Shows the recognised position as a board with the best move as an arrow, an evaluation bar, the main line and the FEN (copy button); the arrow over the real board stays the helper's own transparent window, now in the chess page colour

@@ -1,0 +1,53 @@
+    <!-- PYRAMIDS TRAINER -->
+    <section class="page wide" data-tab="trainer">
+      <div class="py-note">Das Spiel ist Online-Koop. Die Automatik am besten nur in eigenen Lobbys oder solo benutzen.</div>
+
+      <div class="card py-setup" id="pySetup">
+        <div class="py-setup-txt">
+          <b id="pySetupTitle">Trainer</b>
+          <span id="pySetupMsg"></span>
+        </div>
+        <div class="acts">
+          <button class="btn ghost" id="pyLog" hidden><svg><use href="#i-ext"/></svg>Log öffnen</button>
+          <button class="btn ghost" id="pyRemove" hidden><svg><use href="#i-trash"/></svg>Entfernen</button>
+          <button class="btn primary" id="pyInstall"><svg><use href="#i-download"/></svg><span>Trainer installieren</span></button>
+        </div>
+      </div>
+
+      <div class="py-grid">
+        <div class="card py-feat" id="pyFeatTread">
+          <div class="py-feat-head">
+            <div class="py-ico"><svg><use href="#i-run"/></svg></div>
+            <div class="py-feat-txt"><b>Laufband: immer Höchstgeschwindigkeit</b><small>Tippt automatisch so schnell, dass du nie hinter das Band fällst – kein Ausrutschen, kein Runterfliegen, das Band läuft bis zum Maximum.</small></div>
+            <label class="toggle"><input type="checkbox" id="pyTread"><span></span></label>
+          </div>
+          <div class="py-feat-foot"><span class="py-key">F6</span><span>im Spiel ein/aus</span></div>
+          <div class="py-live" id="pyLiveTread" hidden>
+            <div class="py-bar"><i id="pyBelt"></i><em id="pyRunner"></em></div>
+            <div class="py-nums"><span><b id="pyBeltV">0.0</b> m/s Band</span><span><b id="pyRunnerV">0.0</b> m/s du</span><span>Max <b id="pyBeltMaxV">–</b> m/s</span></div>
+          </div>
+        </div>
+
+        <div class="card py-feat" id="pyFeatWeights">
+          <div class="py-feat-head">
+            <div class="py-ico"><svg><use href="#i-weight"/></svg></div>
+            <div class="py-feat-txt"><b>Gewichte: immer perfekt drücken</b><small>Drückt genau in dem Moment, in dem die Nadel den Zielpunkt erreicht – jede Wiederholung ist „Perfect“ und die Kombo reißt nie ab.</small></div>
+            <label class="toggle"><input type="checkbox" id="pyWeights"><span></span></label>
+          </div>
+          <div class="py-feat-foot"><span class="py-key">F7</span><span>im Spiel ein/aus</span></div>
+          <div class="py-live" id="pyLiveWeights" hidden>
+            <div class="py-nums big"><span><b id="pyCombo">0</b>Kombo</span><span><b id="pyReps">0</b>Wiederholungen</span><span><b id="pyPerf">0</b>Perfekt (Sitzung)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card py-how">
+        <b>So geht's</b>
+        <ol>
+          <li>Einmal „Trainer installieren“ (lädt den Mod-Loader BepInEx von GitHub und legt den Hexhub-Trainer in den Spielordner).</li>
+          <li>Spiel über Hexhub oder Steam starten.</li>
+          <li>Im Fitnessstudio auf das Laufband oder an die Hantelbank – den Rest macht die Automatik. Schalter hier oder F6 / F7 im Spiel.</li>
+        </ol>
+        <div class="py-state" id="pyState"></div>
+      </div>
+    </section>
