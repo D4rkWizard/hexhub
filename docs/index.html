@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Hexhub – game client by DarkWizard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hexhub: one client for World of Tanks and osu! – launch games, Hexcall sound mod, 3D garage, mods, replays, hit analysis and Hexrender replay rendering.">
+<meta name="description" content="Hexhub: one client for World of Tanks, osu!, chess and How They Built the Pyramids – launch games, Hexcall sound mod, 3D garage, mods, replays, hit analysis, Hexrender replay rendering, a chess helper and a training trainer.">
 <link rel="icon" href="img/emblem.svg" type="image/svg+xml">
 <style>
 :root { --bg:#0d0915; --panel:#181126; --panel2:#201732; --line:#33264e; --text:#f0eafb; --text2:#cfc3e6; --muted:#9d8fbf;
-  --accent:#b46cff; --accent2:#7c3aed; --hi:#cf9bff; --soft:rgba(180,108,255,.14); --wot:#f2a33a; --osu:#ff66aa; --head:"Bahnschrift","Segoe UI",sans-serif; }
+  --accent:#b46cff; --accent2:#7c3aed; --hi:#cf9bff; --soft:rgba(180,108,255,.14); --wot:#f2a33a; --osu:#ff66aa; --chess:#e0b95c; --pyr:#e8b04a; --head:"Bahnschrift","Segoe UI",sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15.5px/1.65 "Segoe UI", system-ui, sans-serif; }
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(900px 480px at 90% -10%, rgba(124,58,237,.28), transparent 70%); }
@@ -45,10 +45,11 @@ footer { margin-top: 56px; color: var(--muted); font-size: 13px; border-top: 1px
   <div><div class="eyebrow">by DarkWizard</div><h1>Hexhub</h1></div>
 </header>
 <p class="lead">One client for your games: launch and close them, see what is running and use all mods and tools in one place –
-the Hexcall sound mod, a 3D garage with stickers, a mod manager, replay statistics and hit analysis for World of Tanks, and Hexrender replay videos for osu!.</p>
+the Hexcall sound mod, a 3D garage with stickers, a mod manager, replay statistics and hit analysis for World of Tanks, Hexrender replay videos for osu!, a chess helper with Stockfish and a training trainer for How They Built the Pyramids.</p>
 <div class="btns">
   <a class="btn primary" href="https://github.com/D4rkWizard/hexhub/releases/latest">⬇ Download for Windows</a>
   <a class="btn" href="https://github.com/D4rkWizard/hexhub">Source on GitHub</a>
+  <a class="btn" href="https://github.com/D4rkWizard/hexhub/blob/main/CHANGELOG.md">What's new</a>
 </div>
 <img class="shot" src="img/hexhub-home.png" alt="Hexhub home page">
 
@@ -65,21 +66,32 @@ the Hexcall sound mod, a 3D garage with stickers, a mod manager, replay statisti
     <li><b>Hexrender</b> – the Hexrender website built right in: pick a replay from your list, render it and get a video link that plays inside Discord</li>
     <li>Watch replays in osu! with one click</li>
   </ul></div>
+  <div class="game" style="--c:var(--chess)"><h3>Chess</h3><ul>
+    <li><b>Chess helper</b> – reads the board from your screen and shows Stockfish's best move as an arrow right over it</li>
+    <li>Recognised position, evaluation bar, main line and FEN in Hexhub</li>
+    <li>For analysis, training and games against bots – engine help against humans is forbidden on chess sites</li>
+  </ul></div>
+  <div class="game" style="--c:var(--pyr)"><h3>How They Built the Pyramids</h3><ul>
+    <li><b>Treadmill: always top speed</b> – never fall behind the belt, never get flung off</li>
+    <li><b>Weights: always a perfect press</b> – every rep Perfect, the combo never breaks</li>
+    <li>Installed with one click (BepInEx), switch in Hexhub or with F6 / F7 in game</li>
+  </ul></div>
 </div>
 
 <h2>Screenshots</h2>
 <div class="gallery">
   <img src="img/hexhub-wot.png" alt="World of Tanks overview"><img src="img/hexhub-garage.png" alt="3D garage">
   <img src="img/hexhub-osu-replays.png" alt="osu! replays"><img src="img/hexhub-osu-render.png" alt="Hexrender">
+  <img src="img/hexhub-chess.png" alt="Chess helper"><img src="img/hexhub-pyramids.png" alt="How They Built the Pyramids trainer">
 </div>
 
 <h2>Install</h2>
 <ol class="steps">
-  <li>Download the installer <code>Hexhub-Setup-x.y.z.exe</code> (or the ZIP) from the <a href="https://github.com/D4rkWizard/hexhub/releases/latest">latest release</a>.</li>
+  <li>Download the installer <code>Hexhub-Setup-x.y.z.exe</code> (or the ZIP – unzip it and start <code>Hexhub.exe</code>) from the <a href="https://github.com/D4rkWizard/hexhub/releases/latest">latest release</a>.</li>
   <li>Run it. If Windows shows "Windows protected your PC", click <b>More info → Run anyway</b> (the program is not signed).</li>
-  <li>Hexhub finds World of Tanks and osu! by itself – otherwise choose the folders in the settings.</li>
+  <li>Hexhub finds your games by itself (World of Tanks, osu!, How They Built the Pyramids in your Steam libraries) – otherwise choose the folders in the settings.</li>
 </ol>
 <div class="note">Coming from Hexcall? Your recorded sounds stay in <code>%APPDATA%\Hexcall</code> and appear in the Sounds tab automatically.</div>
 
-<footer>Hexhub is a fan project and not affiliated with Wargaming or ppy. No game files are distributed – everything is read from your own installation. · a DarkWizard production</footer>
+<footer>Hexhub is a fan project and not affiliated with Wargaming, ppy or Pattez Games. No game files are distributed – everything is read from your own installation. · a DarkWizard production</footer>
 </div></body></html>

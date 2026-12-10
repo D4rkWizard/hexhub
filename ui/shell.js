@@ -323,7 +323,7 @@ const Hexhub = (() => {
       [S.info, S.settings] = await Promise.all([api('/api/core/info'), api('/api/core/settings')]);
     } catch (e) { setTimeout(boot, 1500); return; }
     applyUi(S.settings);
-    I18N.start(S.settings.lang);
+    I18N.start(new URLSearchParams(location.search).get('lang') || S.settings.lang); // ?lang=en: language for this page only (screenshots)
     $('#appVer').textContent = `${S.info.name} v${S.info.version}`;
     S.games = mergeGames(await api('/api/core/games'));
     for (const g of S.games) buildGame(g);
